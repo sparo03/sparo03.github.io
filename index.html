@@ -121,6 +121,13 @@ header,footer,.band,.product,.config-info,.basket-page,.basket-page .cart-bottom
 html{overscroll-behavior-y:none;scrollbar-gutter:stable;scroll-padding-top:70px}body{overscroll-behavior-y:none;padding-top:64px}header{position:fixed;top:0;left:0;right:0;transform:none;transition:none;animation:none}
 @media(min-width:801px){header{width:calc(100% - 72px);max-width:900px;margin-inline:auto;}} @media(max-width:800px){body{padding-top:62px}}
 .footer-origin{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--muted);font-size:11px}.footer-origin .swiss-flag{width:11px;height:11px;flex:none} @media(max-width:480px){footer{flex-wrap:wrap;gap:12px}}
+
+/* Image loading placeholders */
+img:not(.image-ready){color:transparent!important;font-size:0!important;}
+.hero-visual:has(img:not(.image-ready)),.photo:has(img:not(.image-ready)),.config-visual:has(img:not(.image-ready)),.design-shot:has(img:not(.image-ready)),.cart-item img:not(.image-ready){background:#e5e5e5!important;animation:swirl-loading 1.3s ease-in-out infinite;}
+.hero-visual img:not(.image-ready),.photo img:not(.image-ready),.config-visual img:not(.image-ready),.design-shot img:not(.image-ready){visibility:hidden;}
+@keyframes swirl-loading{0%,100%{background-color:#e5e5e5}50%{background-color:#cecece}}
+@media(prefers-reduced-motion:reduce){img:not(.image-ready),.hero-visual,.photo,.config-visual,.design-shot{animation:none!important}}
 </style>
 <!-- SWIRL brand icons -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTV0lSTCI+PHRpdGxlPlNXSVJMPC90aXRsZT48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZmZmZmIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODEuOTIgODEuOTIpIHNjYWxlKDAuNjgpIj48cGF0aCBmaWxsPSIjYjViNWI1IiB0cmFuc2Zvcm09Im1hdHJpeCgwLjA2OTYxNTgxIDAgMCAtMC4wNjk2MTU4MSAyOS4zNjU3MzAgMzA1LjA3OTE0NikiIGQ9Ik0xMjcyIDM4OVExMjcyIDE5NCAxMTE5LjUgODcuMFE5NjcgLTIwIDY5MCAtMjBRMTc1IC0yMCA5MyAzMzhMMjc4IDM3NVEzMTAgMjQ4IDQxNC4wIDE4OC41UTUxOCAxMjkgNjk3IDEyOVE4ODIgMTI5IDk4Mi41IDE5Mi41UTEwODMgMjU2IDEwODMgMzc5UTEwODMgNDQ4IDEwNTEuNSA0OTEuMFExMDIwIDUzNCA5NjMuMCA1NjIuMFE5MDYgNTkwIDgyNy4wIDYwOS4wUTc0OCA2MjggNjUyIDY1MFE0ODUgNjg3IDM5OC41IDcyNC4wUTMxMiA3NjEgMjYyLjAgODA2LjVRMjEyIDg1MiAxODUuNSA5MTMuMFExNTkgOTc0IDE1OSAxMDUzUTE1OSAxMjM0IDI5Ny41IDEzMzIuMFE0MzYgMTQzMCA2OTQgMTQzMFE5MzQgMTQzMCAxMDYxLjAgMTM1Ni41UTExODggMTI4MyAxMjM5IDExMDZMMTA1MSAxMDczUTEwMjAgMTE4NSA5MzMuMCAxMjM1LjVRODQ2IDEyODYgNjkyIDEyODZRNTIzIDEyODYgNDM0LjAgMTIzMC4wUTM0NSAxMTc0IDM0NSAxMDYzUTM0NSA5OTggMzc5LjUgOTU1LjVRNDE0IDkxMyA0NzkuMCA4ODMuNVE1NDQgODU0IDczOCA4MTFRODAzIDc5NiA4NjcuNSA3ODAuNVE5MzIgNzY1IDk5MS4wIDc0My41UTEwNTAgNzIyIDExMDEuNSA2OTMuMFExMTUzIDY2NCAxMTkxLjAgNjIyLjBRMTIyOSA1ODAgMTI1MC41IDUyMy4wUTEyNzIgNDY2IDEyNzIgMzg5Wk0yODc3IDBIMjY0OUwyNDA1IDg5NVEyMzgxIDk3OSAyMzM1IDExOTZRMjMwOSAxMDgwIDIyOTEuMCAxMDAyLjBRMjI3MyA5MjQgMjAxOCAwSDE3OTBMMTM3NSAxNDA5SDE1NzRMMTgyNyA1MTRRMTg3MiAzNDYgMTkxMCAxNjhRMTkzNCAyNzggMTk2NS41IDQwOC4wUTE5OTcgNTM4IDIyNDMgMTQwOUgyNDI2TDI2NzEgNTMyUTI3MjcgMzE3IDI3NTkgMTY4TDI3NjggMjAzUTI3OTUgMzE4IDI4MTIuMCAzOTAuNVEyODI5IDQ2MyAzMDkzIDE0MDlIMzI5MlpNMzQ4OCAwVjE0MDlIMzY3OVYwWk01MDMyIDAgNDY2NiA1ODVINDIyN1YwSDQwMzZWMTQwOUg0Njk5UTQ5MzcgMTQwOSA1MDY2LjUgMTMwMi41UTUxOTYgMTE5NiA1MTk2IDEwMDZRNTE5NiA4NDkgNTEwNC41IDc0Mi4wUTUwMTMgNjM1IDQ4NTIgNjA3TDUyNTIgMFpNNTAwNCAxMDA0UTUwMDQgMTEyNyA0OTIwLjUgMTE5MS41UTQ4MzcgMTI1NiA0NjgwIDEyNTZINDIyN1Y3MzZINDY4OFE0ODM5IDczNiA0OTIxLjUgODA2LjVRNTAwNCA4NzcgNTAwNCAxMDA0Wk01NTE1IDBWMTQwOUg1NzA2VjE1Nkg2NDE4VjBaIi8+PC9nPjwvc3ZnPg==">
@@ -132,7 +139,12 @@ html{overscroll-behavior-y:none;scrollbar-gutter:stable;scroll-padding-top:70px}
 <meta name="apple-mobile-web-app-title" content="SWIRL">
 <meta name="application-name" content="SWIRL">
 <meta name="apple-mobile-web-app-capable" content="yes">
-</head><body>
+<script>
+(()=>{function update(img){img.classList.toggle('image-ready',img.complete&&img.naturalWidth>0)}
+for(const event of ['load','error'])document.addEventListener(event,e=>{if(e.target instanceof HTMLImageElement)update(e.target)},true);
+new MutationObserver(records=>{for(const r of records){if(r.type==='attributes')update(r.target);else for(const n of r.addedNodes){if(n instanceof HTMLImageElement)update(n);else if(n instanceof Element)n.querySelectorAll('img').forEach(update)}}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','srcset']});
+document.querySelectorAll('img').forEach(update);})();
+</script></head><body>
 <header><nav><button class="plain menu" id="menu" aria-expanded="false">Menu</button><a class="logo header-logo" href="#home"><span>SWIRL</span></a><div class="navlinks" id="links"><a href="#home">Home</a><a href="#collection">Collection</a><a href="#design">Design</a></div><div class="navright"><button class="plain" id="openCart">Basket (<span id="count">0</span>)</button></div></nav></header>
 <main id="home"><section class="hero"><div class="hero-copy"><p class="eyebrow">Wearing philosophy.</p><h1>Bending<br>time.</h1><p class="intro">Time is not absolute. Motion and gravity shape its passage. Twelve curves give this idea a visual form.</p><a class="primary" href="#collection">Explore the collection</a></div><div class="hero-visual"><img id="heroImage" alt="SWIRL silver stainless steel watch with engraved spiral dial"><span class="hero-note">SWIRL / Silver</span></div></section>
 <div class="band">A reflection of perspective.</div>
